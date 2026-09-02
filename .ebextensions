@@ -1,0 +1,19 @@
+packages:
+  yum:
+    postgresql16-server: []
+    postgresql16-contrib: []
+
+commands:
+  01_initdb:
+    command: "postgresql-setup --initdb"
+    ignoreErrors: true
+  02_start_postgres:
+    command: "systemctl enable postgresql && systemctl start postgresql"
+
+container_commands:
+  01_create_local_db_user:
+    command: |
+      sudo -u postgres psql -c "CREATE USER spree_local_user WITH PASSWORD 'LocalPassword123!';" || true
+      sudo -u postgres psql -c "CREATE DATABASE spree_production OWNER spree_local_user;" || true
+    ignoreErrors: true
+

@@ -1,0 +1,17 @@
+production:
+  # 1. The Local Database Server (Primary Master running on localhost)
+  primary:
+    url: <%= ENV['DATABASE_URL'] %>
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+  # 2. The External AWS RDS Database Server (Secondary Master Node)
+  external_master:
+    url: <%= ENV['EXTERNAL_MASTER_DATABASE_URL'] %>
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    # Avoid mixing migrations: only the local primary should run schema migrations
+    migrations_paths: db/migrate 
+
